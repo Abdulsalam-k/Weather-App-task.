@@ -1,64 +1,332 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(to bottom, #87CEEB, #ffffff);
+/* ===========================
+   RESET
+=========================== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===========================
+   BODY
+=========================== */
+body{
+    font-family: "DM Sans", sans-serif;
+    background: #02012D;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container{
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.unitsBtn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #262540;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .95rem;
+}
+
+/* ===========================
+   HERO
+=========================== */
+.hero{
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1{
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.searchForm{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.searchInput{
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: none;
+    background: #262540;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+}
+
+.searchBtn{
+    background: #4658D9;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.searchBtn:hover{
+    background: #3a49b8;
+}
+/* ===========================
+   CURRENT WEATHER SECTION
+=========================== */
+.currentWeather{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+/* ===========================
+   WEATHER CARD (purple gradient)
+=========================== */
+.weatherCard{
+    background: linear-gradient(135deg, #6E62E5, #4658D9);
+    border-radius: 20px;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cityName{
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.date{
+    color: rgba(255,255,255,.8);
+    font-size: 1rem;
+}
+
+.tempDisplay{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.weatherIcon{
+    width: 80px;
+    height: 80px;
+}
+
+.temp{
+    font-size: 4rem;
+    font-weight: 300;
+}
+
+/* ===========================
+   STAT TILES
+=========================== */
+.statTiles{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tile{
+    background: #262540;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.tileLabel{
+    color: rgba(255,255,255,.7);
+    font-size: .9rem;
+    margin-bottom: 12px;
+}
+
+.tileValue{
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+/* ===========================
+   RESPONSIVE — stack tiles on small screens
+=========================== */
+@media(max-width: 700px){
+    .statTiles{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .weatherCard{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+/* ===========================
+   FORECAST SECTION (daily + hourly side-by-side)
+=========================== */
+.forecastSection{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ===========================
+   DAILY FORECAST
+=========================== */
+.dailyForecast h3{
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.dailyCards{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.dayCard{
+    background: #262540;
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 50px;
+    gap: 10px;
 }
 
-.weatherForm {
+.dayName{
+    font-size: .95rem;
+}
+
+.dayIcon{
+    width: 40px;
+    height: 40px;
+}
+
+.dayTemps{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: .9rem;
+}
+
+.tempLow{
+    color: rgba(255,255,255,.6);
+}
+
+/* ===========================
+   HOURLY FORECAST PANEL
+=========================== */
+.hourlyForecast{
+    background: #1a1938;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.hourlyHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 20px;
 }
 
-.cityInput {
-    padding: 10px;
-    font-size: 1.2rem;
-}
-
-button {
-    padding: 10px 20px;
+.hourlyHeader h3{
     font-size: 1.1rem;
-    cursor: pointer;
 }
 
-.card {
+.dayDropdown{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #262540;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .9rem;
+}
+.hidden {
+    display: none;
+}
+
+
+.hourlyList{
     display: flex;
     flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.hourRow{
+    display: flex;
     align-items: center;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, .3);
-    min-width: 300px;
+    gap: 12px;
+    background: #262540;
+    border-radius: 8px;
+    padding: 10px 15px;
 }
 
-.cityDisplay {
-    font-size: 2.8rem;
-    margin: 0;
+.hourIcon{
+    width: 28px;
+    height: 28px;
 }
 
-.tempDisplay {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin: 15px 0;
+.hourLabel{
+    flex: 1;
+    font-size: .95rem;
 }
 
-.humidityDisplay {
-    font-size: 1.2rem;
+.hourTemp{
+    font-size: .95rem;
+    font-weight: 500;
 }
 
-.descDisplay {
-    font-size: 1.5rem;
-    font-style: italic;
+/* ===========================
+   RESPONSIVE — stack daily/hourly on small screens
+=========================== */
+@media(max-width: 900px){
+    .forecastSection{
+        grid-template-columns: 1fr;
+    }
+
+    .dailyCards{
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
-.weatherEmoji {
-    font-size: 5rem;
-    margin: 10px;
-}
-
-.errorDisplay {
-    color: red;
-    font-size: 1.3rem;
+@media(max-width: 500px){
+    .dailyCards{
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
